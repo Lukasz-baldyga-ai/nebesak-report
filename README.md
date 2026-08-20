@@ -2,9 +2,7 @@
 
 **A bilingual research wiki for a five-night carp session at Jezero Nebesák, Czech Republic.**
 
-### 🌍 [**Read the wiki →**](https://lukasz-baldyga-ai.github.io/nebesak-report/)
-
-[English](https://lukasz-baldyga-ai.github.io/nebesak-report/?lang=en) · [Polski](https://lukasz-baldyga-ai.github.io/nebesak-report/?lang=pl)
+### 🌍 [**Read the wiki →**](https://lukasz-baldyga-ai.github.io/nebesak-report/) [English](https://lukasz-baldyga-ai.github.io/nebesak-report/?lang=en) · [Polski](https://lukasz-baldyga-ai.github.io/nebesak-report/?lang=pl)
 
 *Jump to: [English](#english) · [Polski](#polski)*
 
