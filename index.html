@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jezero Nebesák — Session Wiki</title>
+<meta name="description" content="Carp session wiki for Jezero Nebesák, Czech Republic — rules, bathymetry, tactics, logistics. EN / PL.">
+<style>
+  :root{
+    --navy:#0d366b; --navy-2:#184f95; --blue:#2a78d6; --blue-l:#cde2fb;
+    --accent:#eb6834; --good:#0ca30c; --warn:#fab219; --crit:#d03b3b;
+    --bg:#f7f6f3; --card:#ffffff; --ink:#111110; --ink-2:#4a4945; --ink-3:#8a8880;
+    --line:#e3e2db;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);
+       color:var(--ink);line-height:1.62;font-size:16px;}
+  a{color:var(--blue);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  /* ---------- language switching ---------- */
+  body:not(.pl) .lang-pl{display:none;}
+  body.pl .lang-en{display:none;}
+  .langsw{display:flex;gap:0;margin:16px 0 4px;border:1px solid #2b5a9e;border-radius:9px;overflow:hidden;}
+  .langsw button{flex:1;background:#0a2c58;color:#8fb6e4;border:0;padding:9px 0;font-size:13.5px;
+      font-weight:800;letter-spacing:.06em;cursor:pointer;font-family:inherit;transition:.15s;}
+  .langsw button:hover{background:#12447f;color:#fff;}
+  .langsw button.on{background:var(--accent);color:#fff;}
+
+  .layout{display:grid;grid-template-columns:290px minmax(0,1fr);max-width:1400px;margin:0 auto;}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--navy);
+        color:#fff;padding:26px 20px 40px;}
+  aside .brand{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25;}
+  aside .brand span{display:block;font-size:13px;font-weight:600;color:#86b6ef;
+        letter-spacing:.06em;text-transform:uppercase;margin-top:6px;}
+  aside input{width:100%;margin:12px 0 14px;padding:9px 12px;border-radius:8px;border:1px solid #2b5a9e;
+        background:#0a2c58;color:#fff;font-size:14px;font-family:inherit;}
+  aside input::placeholder{color:#7ba3d6;}
+  nav a{display:block;color:#cde2fb;font-size:14.5px;padding:7px 10px;border-radius:7px;
+        border-left:3px solid transparent;}
+  nav a:hover{background:#14407c;text-decoration:none;}
+  nav a.on{background:#14407c;color:#fff;border-left-color:var(--accent);font-weight:700;}
+  nav .grp{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#6f9bd0;
+        margin:20px 0 7px 10px;font-weight:800;}
+  nav a.hide{display:none;}
+
+  main{padding:52px 56px 120px;max-width:900px;}
+  .hero{border-bottom:2px solid var(--line);padding-bottom:26px;margin-bottom:34px;}
+  .hero h1{font-size:40px;font-weight:800;letter-spacing:-.028em;line-height:1.1;}
+  .hero .sub{color:var(--ink-2);font-size:17px;margin-top:10px;}
+  .facts{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px;}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 13px;
+        font-size:13.5px;color:var(--ink-2);}
+  .chip b{color:var(--ink);}
+
+  section{margin-bottom:52px;scroll-margin-top:22px;}
+  h2{font-size:27px;font-weight:800;letter-spacing:-.022em;margin-bottom:6px;padding-top:8px;}
+  h3{font-size:19px;font-weight:800;margin:26px 0 9px;letter-spacing:-.012em;}
+  .lede{color:var(--ink-2);font-size:16.5px;margin-bottom:16px;}
+  p{margin-bottom:13px;}
+  ul,ol{margin:0 0 14px 22px;}
+  li{margin-bottom:7px;}
+  code{background:#eeece6;padding:2px 6px;border-radius:5px;font-size:14px;
+       font-family:ui-monospace,Consolas,monospace;}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0 18px;background:var(--card);
+        border:1px solid var(--line);border-radius:9px;overflow:hidden;font-size:15px;}
+  th{background:#f0eee8;text-align:left;padding:10px 13px;font-weight:800;font-size:13.5px;
+     text-transform:uppercase;letter-spacing:.04em;color:var(--ink-2);}
+  td{padding:10px 13px;border-top:1px solid var(--line);vertical-align:top;}
+  tr:hover td{background:#faf9f6;}
+
+  .box{border-radius:10px;padding:16px 18px;margin:16px 0;border:1px solid var(--line);
+       border-left-width:4px;background:var(--card);font-size:15.5px;}
+  .box .t{font-weight:800;margin-bottom:5px;}
+  .box.crit{border-left-color:var(--crit);background:#fdf5f5;}
+  .box.warn{border-left-color:var(--warn);background:#fdfaf1;}
+  .box.good{border-left-color:var(--good);background:#f4faf4;}
+  .box.info{border-left-color:var(--blue);background:#f4f8fd;}
+  .box p:last-child{margin-bottom:0;}
+
+  blockquote{border-left:4px solid var(--accent);background:#fff;padding:13px 18px;margin:14px 0;
+             font-style:italic;color:var(--ink-2);border-radius:0 8px 8px 0;}
+  blockquote cite{display:block;font-style:normal;font-size:13.5px;color:var(--ink-3);margin-top:8px;}
+
+  figure{margin:20px 0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;}
+  figure img{width:100%;display:block;}
+  figcaption{font-size:13.5px;color:var(--ink-3);margin-top:10px;text-align:center;}
+
+  .src{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15px;flex-wrap:wrap;}
+  .src .d{color:var(--ink-3);font-size:13.5px;white-space:nowrap;min-width:88px;}
+  .src .who{font-weight:700;min-width:170px;}
+  .top{position:fixed;right:26px;bottom:26px;background:var(--navy);color:#fff;border-radius:50%;
+       width:46px;height:46px;display:flex;align-items:center;justify-content:center;
+       font-size:20px;box-shadow:0 3px 12px rgba(0,0,0,.22);}
+  .top:hover{text-decoration:none;background:var(--navy-2);}
+
+  @media(max-width:980px){
+    .layout{grid-template-columns:1fr;}
+    aside{position:relative;height:auto;}
+    main{padding:32px 22px 80px;}
+  }
+  @media print{
+    aside,.top{display:none;} .layout{display:block;} main{max-width:none;padding:0;}
+    body{background:#fff;font-size:11pt;} section{page-break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside>
+  <div class="brand">Jezero Nebesák<span>Session wiki · 24–29 VIII 2026</span></div>
+
+  <div class="langsw">
+    <button id="btn-en" onclick="setLang('en')">ENGLISH</button>
+    <button id="btn-pl" onclick="setLang('pl')">POLSKI</button>
+  </div>
+
+  <input id="q" type="search" placeholder="Filter / Filtruj…" autocomplete="off">
+  <nav id="nav">
+    <div class="grp"><span class="lang-en">Start</span><span class="lang-pl">Start</span></div>
+    <a href="#overview"><span class="lang-en">Overview</span><span class="lang-pl">Przegląd</span></a>
+    <a href="#urgent"><span class="lang-en">What matters most</span><span class="lang-pl">Co jest najważniejsze</span></a>
+    <div class="grp"><span class="lang-en">The venue</span><span class="lang-pl">Łowisko</span></div>
+    <a href="#venue"><span class="lang-en">Venue profile</span><span class="lang-pl">Profil łowiska</span></a>
+    <a href="#rules"><span class="lang-en">Rules &amp; the five traps</span><span class="lang-pl">Regulamin i pięć pułapek</span></a>
+    <a href="#bathymetry"><span class="lang-en">Bathymetry &amp; swims</span><span class="lang-pl">Batymetria i stanowiska</span></a>
+    <a href="#swim18"><span class="lang-en">Swim 18 — the plan</span><span class="lang-pl">Stanowisko 18 — plan</span></a>
+    <div class="grp"><span class="lang-en">Intelligence</span><span class="lang-pl">Wiedza z wody</span></div>
+    <a href="#sulphur"><span class="lang-en">The sulphur problem</span><span class="lang-pl">Problem siarki</span></a>
+    <a href="#corrections"><span class="lang-en">Where the research corrected me</span><span class="lang-pl">Gdzie się myliłem</span></a>
+    <a href="#tactics"><span class="lang-en">Local tactics that work</span><span class="lang-pl">Taktyki, które tu działają</span></a>
+    <div class="grp"><span class="lang-en">Execution</span><span class="lang-pl">Wykonanie</span></div>
+    <a href="#bait"><span class="lang-en">Bait plan</span><span class="lang-pl">Plan nęcenia</span></a>
+    <a href="#rigs"><span class="lang-en">Rig plan</span><span class="lang-pl">Zestawy</span></a>
+    <a href="#weather"><span class="lang-en">Weather &amp; day by day</span><span class="lang-pl">Pogoda dzień po dniu</span></a>
+    <a href="#logistics"><span class="lang-en">Logistics</span><span class="lang-pl">Logistyka</span></a>
+    <a href="#gear"><span class="lang-en">Gear checklist</span><span class="lang-pl">Lista sprzętu</span></a>
+    <div class="grp"><span class="lang-en">Reference</span><span class="lang-pl">Materiały</span></div>
+    <a href="#questions"><span class="lang-en">Open questions</span><span class="lang-pl">Pytania do gospodarza</span></a>
+    <a href="#sources"><span class="lang-en">Sources</span><span class="lang-pl">Źródła</span></a>
+  </nav>
+</aside>
+
+<main>
+
+<div class="hero">
+  <h1>Jezero Nebesák <span class="lang-en">— Session Wiki</span><span class="lang-pl">— Wiki zasiadki</span></h1>
+  <div class="sub">
+    <span class="lang-en">Everything needed for a five-night carp session, 24–29 August 2026. Swim 18.</span>
+    <span class="lang-pl">Wszystko, czego potrzeba na 5-nocną zasiadkę karpiową, 24–29 sierpnia 2026. Stanowisko 18.</span>
+  </div>
+  <div class="facts">
+    <span class="chip"><b>8,6</b> ha</span>
+    <span class="chip"><span class="lang-en">Max depth</span><span class="lang-pl">Maks. głębokość</span> <b>8 m</b></span>
+    <span class="chip"><b>18</b> <span class="lang-en">swims</span><span class="lang-pl">stanowisk</span></span>
+    <span class="chip"><span class="lang-en">Lake record</span><span class="lang-pl">Rekord łowiska</span> <b>33 kg</b></span>
+    <span class="chip"><span class="lang-en">Catch &amp; release</span><span class="lang-pl">Złów i wypuść</span></span>
+    <span class="chip"><b>49.8094, 18.4742</b></span>
+    <span class="chip">Horní Suchá, <span class="lang-en">Czech Republic</span><span class="lang-pl">Czechy</span></span>
+  </div>
+</div>
+
+<!-- ===================== OVERVIEW ===================== -->
+<section id="overview">
+  <div class="lang-en">
+    <h2>Overview</h2>
+    <p class="lede">A private 8.6-hectare catch-and-release water on a former coal-mine subsidence pit at Horní Suchá, five kilometres from Havířov and close to the Polish border. Formerly called <em>Remíza</em>.</p>
+    <p>This wiki merges four sources: the venue's official rulebook and sonar survey, a bathymetric cross-reference, a 62,000-word analysis of twelve Polish session films filmed on this exact lake between 2021 and 2026, and a weather forecast for the session window.</p>
+    <div class="box info">
+      <div class="t">Why the lake's own website understates it</div>
+      <p>The published stocking log is dominated by trout, with carp topped up rarely. That reads like a modest water. The session films say otherwise: <b>twenties are normal here and thirties are real</b>. Rare carp stocking plus a protective upper size limit produces fewer fish, but very large ones.</p>
+    </div>
+  </div>
+  <div class="lang-pl">
+    <h2>Przegląd</h2>
+    <p class="lede">Prywatne łowisko 8,6 ha w formule „złów i wypuść", położone w zapadlisku pokopalnianym w Horní Suchá, 5 km od Hawierzowa, blisko granicy z Polską. Dawna nazwa: <em>Remíza</em>.</p>
+    <p>To wiki łączy cztery źródła: oficjalny regulamin i pomiar sonarowy łowiska, własne zestawienie batymetryczne, analizę 62 000 słów transkrypcji z dwunastu polskich filmów nagranych na tym konkretnym jeziorze w latach 2021–2026, oraz prognozę pogody na termin zasiadki.</p>
+    <div class="box info">
+      <div class="t">Dlaczego strona łowiska zaniża jego rangę</div>
+      <p>Opublikowany rejestr zarybień jest zdominowany przez pstrąga, a karp uzupełniany bywa rzadko. Wygląda to na przeciętną wodę. Filmy mówią co innego: <b>dwudziestki są tu normą, a trzydziestki realne</b>. Rzadkie zarybianie karpiem plus ochronna górna miara dają mniej ryb, ale bardzo dużych.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== URGENT ===================== -->
+<section id="urgent">
+  <div class="lang-en">
+    <h2>What matters most</h2>
+    <table>
+      <tr><th style="width:34px">#</th><th>Issue</th><th>Why it decides the trip</th></tr>
+      <tr><td>1</td><td><b>Standard carp kit is illegal here</b></td><td>Running leads only, no leadcore, no shock leader, no braided mainline, minimum 0.35 mm mono. A normal lead-clip setup breaks three rules at once. Stated penalty: expelled with no refund.</td></tr>
+      <tr><td>2</td><td><b>Boilies and pellets only, 3 kg/person/day</b></td><td>No corn, no particles, no grain. If your approach is a particle bed topped with boilies, it does not exist here.</td></tr>
+      <tr><td>3</td><td><b>Late-summer sulphur</b></td><td>The deep basin can release hydrogen sulphide in exactly this calendar window and shut the whole lake down. <a href="#sulphur">Detail →</a></td></tr>
+      <tr><td>4</td><td><b>A cold front lands mid-session</b></td><td>28 °C on the 24th crashing to 18 °C on the 25th. It relocates every fish in the lake. <a href="#weather">Detail →</a></td></tr>
+      <tr><td>5</td><td><b>No running water anywhere on site</b></td><td>Not even at the manager's hut. All water is carried in. <a href="#logistics">Detail →</a></td></tr>
+    </table>
+  </div>
+  <div class="lang-pl">
+    <h2>Co jest najważniejsze</h2>
+    <table>
+      <tr><th style="width:34px">#</th><th>Sprawa</th><th>Dlaczego decyduje o wyjeździe</th></tr>
+      <tr><td>1</td><td><b>Standardowy sprzęt karpiowy jest tu nielegalny</b></td><td>Tylko ciężarki przelotowe, bez leadcore, bez przyponu strzałowego, bez plecionki jako żyłki głównej, minimum 0,35 mm żyłki. Zwykły zestaw na klipsie łamie trzy zasady naraz. Kara wpisana w regulamin: wyproszenie z łowiska bez zwrotu pieniędzy.</td></tr>
+      <tr><td>2</td><td><b>Tylko kulki i pellet, 3 kg/osoba/dobę</b></td><td>Bez kukurydzy, bez ziaren, bez zbóż. Jeśli Twoja metoda to dywan z ziarna przykryty kulkami — tutaj ona nie istnieje.</td></tr>
+      <tr><td>3</td><td><b>Siarka późnym latem</b></td><td>Głęboka niecka potrafi uwolnić siarkowodór dokładnie w tym oknie kalendarzowym i wyłączyć całe jezioro. <a href="#sulphur">Szczegóły →</a></td></tr>
+      <tr><td>4</td><td><b>Front chłodny w środku zasiadki</b></td><td>28 °C 24. sierpnia, załamanie do 18 °C 25. Przestawi wszystkie ryby w jeziorze. <a href="#weather">Szczegóły →</a></td></tr>
+      <tr><td>5</td><td><b>Na terenie nie ma bieżącej wody</b></td><td>Ani u gospodarza. Całą wodę wozisz ze sobą. <a href="#logistics">Szczegóły →</a></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ===================== VENUE ===================== -->
+<section id="venue">
+  <div class="lang-en"><h2>Venue profile</h2><h3>Contact &amp; access</h3></div>
+  <div class="lang-pl"><h2>Profil łowiska</h2><h3>Kontakt i dojazd</h3></div>
+  <table>
+    <tr><td style="width:190px"><b><span class="lang-en">Manager</span><span class="lang-pl">Gospodarz</span></b></td><td><b>+420 722 324 771</b> — 08:00–17:00 <span class="lang-en">daily</span><span class="lang-pl">codziennie</span></td></tr>
+    <tr><td><b><span class="lang-en">Operators</span><span class="lang-pl">Właściciele</span></b></td><td>Lukáš Krucina, Štefan Škorvaga — +420 777 551 262</td></tr>
+    <tr><td><b>Email</b></td><td>rybolov@jezeronebesak.cz</td></tr>
+    <tr><td><b><span class="lang-en">Website</span><span class="lang-pl">Strona</span></b></td><td><a href="http://www.jezeronebesak.cz" target="_blank" rel="noopener">jezeronebesak.cz</a></td></tr>
+    <tr><td><b>Facebook</b></td><td>Jezero Nebesák Chyť a Pusť</td></tr>
+    <tr><td><b>GPS</b></td><td><code>49°48'34"N, 18°28'27"E</code> → <code>49.8094, 18.4742</code></td></tr>
+  </table>
+
+  <div class="lang-en">
+    <h3>Fish stock</h3>
+    <p>Carp is the main target. Also present: grass carp, black amur, tench, pike, zander, eel, asp, catfish, perch, several sturgeon species including beluga, rainbow and brown trout, char, koi.</p>
+  </div>
+  <div class="lang-pl">
+    <h3>Obsada rybna</h3>
+    <p>Głównym celem jest karp. Poza tym: amur, amur czarny, lin, szczupak, sandacz, węgorz, boleń, sum, okoń, kilka gatunków jesiotra łącznie z bieługą, pstrąg tęczowy i potokowy, siwen, koi.</p>
+  </div>
+  <table>
+    <tr><th><span class="lang-en">Fish</span><span class="lang-pl">Ryba</span></th><th><span class="lang-en">Source</span><span class="lang-pl">Źródło</span></th></tr>
+    <tr><td><b>33 kg</b> — <span class="lang-en">lake record</span><span class="lang-pl">rekord łowiska</span></td><td>Karpiowy STAN umysłu, XII 2025</td></tr>
+    <tr><td><b>30 kg+</b> — <span class="lang-en">a 25-year personal best</span><span class="lang-pl">życiówka po 25 latach</span></td><td>Karpiowy STAN umysłu, V</td></tr>
+    <tr><td><b>28 kg</b><span class="lang-en">, plus dozens of fish in one session</span><span class="lang-pl">, plus kilkadziesiąt ryb w jednej zasiadce</span></td><td>Karpiowy STAN umysłu, VI 2026</td></tr>
+    <tr><td><b>24 kg × 2</b></td><td>NLT</td></tr>
+    <tr><td><b>20 kg+, 17, 16 kg</b>, <span class="lang-en">black amur</span><span class="lang-pl">amur czarny</span> <b>18 kg</b></td><td>CARP OBSESSION, IV 2024</td></tr>
+  </table>
+  <div class="box warn">
+    <div class="lang-en"><div class="t">Beluga sturgeon must never be lifted onto the bank</div>
+      <p>All handling and photography happens in the water. Work out where you can safely kneel in your margin <em>before</em> you hook one.</p></div>
+    <div class="lang-pl"><div class="t">Bieługi nigdy nie wolno wyciągać na brzeg</div>
+      <p>Cała obsługa i zdjęcia wyłącznie w wodzie. Ustal, gdzie możesz bezpiecznie uklęknąć przy brzegu, <em>zanim</em> ją zaczepisz.</p></div>
+  </div>
+
+  <div class="lang-en"><h3>Permit prices (official 2026)</h3></div>
+  <div class="lang-pl"><h3>Cennik zezwoleń (oficjalny 2026)</h3></div>
+  <table>
+    <tr><th><span class="lang-en">Duration</span><span class="lang-pl">Czas</span></th><th><span class="lang-en">Price</span><span class="lang-pl">Cena</span></th></tr>
+    <tr><td>24 h non-stop</td><td><b>600 Kč</b></td></tr>
+    <tr><td><span class="lang-en">3 days (72 h)</span><span class="lang-pl">3 doby (72 h)</span></td><td><b>1 600 Kč</b></td></tr>
+    <tr><td><span class="lang-en">Week (168 h)</span><span class="lang-pl">Tydzień (168 h)</span></td><td><b>3 200 Kč</b></td></tr>
+    <tr><td><span class="lang-en">Cabin hire</span><span class="lang-pl">Wynajem domku</span></td><td>400 Kč/<span class="lang-en">day</span><span class="lang-pl">doba</span> (2–3)</td></tr>
+    <tr><td><span class="lang-en">Landing net / mat hire</span><span class="lang-pl">Wypożyczenie podbieraka / maty</span></td><td>100 Kč</td></tr>
+    <tr><td><span class="lang-en">Camping &amp; bivvying</span><span class="lang-pl">Biwakowanie</span></td><td><b><span class="lang-en">Free</span><span class="lang-pl">Bezpłatnie</span></b></td></tr>
+  </table>
+  <div class="box crit">
+    <div class="lang-en"><div class="t">Ignore third-party price listings</div>
+      <p>MRK.cz, soukromerybarskereviry.cz and na-ryby.eu all still list 250–300 Kč day tickets. Those are years out of date. The official rate is <b>600 Kč per 24 h</b>.</p>
+      <p>For 24–29 August (120 h): 3-day + 2 × 24 h = <b>2 800 Kč</b>, versus the weekly at 3 200 Kč. Note the booking system prices every reserved swim as <b>two anglers / six rods</b> regardless of how many actually fish it.</p></div>
+    <div class="lang-pl"><div class="t">Ignoruj cenniki z portali zewnętrznych</div>
+      <p>MRK.cz, soukromerybarskereviry.cz i na-ryby.eu nadal podają dniówki po 250–300 Kč. To dane sprzed lat. Oficjalna stawka to <b>600 Kč za 24 h</b>.</p>
+      <p>Na 24–29 sierpnia (120 h): 3 doby + 2 × 24 h = <b>2 800 Kč</b>, wobec tygodniówki 3 200 Kč. Uwaga: system rezerwacji wycenia każde stanowisko jako <b>dwóch wędkarzy / sześć wędek</b>, niezależnie od tego, ilu faktycznie łowi.</p></div>
+  </div>
+
+  <div class="lang-en">
+    <h3>Competition calendar 2026</h3>
+    <p>The lake closes to the public during matches. <b>24–29 August is clear</b> — the nearest event is 14–18 October. The venue hosts several Polish-run carp matches a year, so the fish are well educated.</p>
+  </div>
+  <div class="lang-pl">
+    <h3>Kalendarz zawodów 2026</h3>
+    <p>Na czas zawodów łowisko jest zamknięte dla publiczności. <b>24–29 sierpnia jest wolne</b> — najbliższa impreza to 14–18 października. Łowisko gości kilka polskich zawodów karpiowych rocznie, więc ryby są mocno wyedukowane.</p>
+  </div>
+  <div class="box good">
+    <div class="lang-en"><div class="t">You are eligible for the biggest-carp competition</div>
+      <p>Running 1 May – 30 Nov 2026, monthly prizes plus a year-end draw for a BOATMAN bait boat. A qualifying catch needs three photos — sling alone on the scales, fish in the sling on the scales, angler with fish — <b>and a witness from another swim</b>. Agree a mutual witness deal with your neighbours on day one.</p></div>
+    <div class="lang-pl"><div class="t">Kwalifikujesz się do konkursu na największego karpia</div>
+      <p>Trwa od 1 maja do 30 listopada 2026, nagrody miesięczne plus losowanie łódki BOATMAN na koniec roku. Zgłoszenie wymaga trzech zdjęć — sam worek na wadze, ryba w worku na wadze, wędkarz z rybą — <b>oraz świadka z innego stanowiska</b>. Umów się na wzajemne świadkowanie z sąsiadami pierwszego dnia.</p></div>
+  </div>
+</section>
+
+<!-- ===================== RULES ===================== -->
+<section id="rules">
+  <div class="lang-en">
+    <h2>Rules &amp; the five traps</h2>
+    <p class="lede">Official rulebook in <a href="attachments/Nebesak_rybarsky_rad_PL.pdf" target="_blank">Polish</a> and <a href="attachments/Nebesak_rybarsky_rad_CZ.pdf" target="_blank">Czech</a>. Penalty for a breach is written into the rules: <em>expelled from the lake with no refund</em>.</p>
+    <h3>1 · No fixed or semi-fixed leads. No helicopter rigs.</h3>
+    <blockquote>Zákaz použití montáže na pevno! Montáž musí být průběžná, kdy po utržení rybě v tlamce zůstane pouze háček!</blockquote>
+    <p>Every lead must run free, so a fish that breaks off is left with <b>only the hook</b>. Lead clips, semi-fixed inlines and chod/helicopter setups are all out.</p>
+    <h3>2 · Minimum 0.35 mm mainline. No braid, leadcore or shock leader.</h3>
+    <p>Mono or fluorocarbon only, <b>measured not assumed</b>. Braid is permitted only as the hooklink below the lead.</p>
+    <h3>3 · No markers of any kind</h3>
+    <p>Marker floats, spod markers, pole markers — all banned. Map with the bait boat's sonar and record spots on its GPS, or take two land bearings and clip the rod up.</p>
+    <h3>4 · Feeding: boilies and pellets only, 3 kg per person per day</h3>
+    <p>Banned as feed: sweetcorn, all pulses, all grains and cereals, <b>and rapeseed by name</b>.</p>
+    <h3>5 · No sacking. Fish returned within five minutes.</h3>
+    <p>No retention at all, not even briefly for a dawn photo. You must be able to weigh and photograph solo, in the dark, in under five minutes. Rehearse it once in daylight on day one.</p>
+    <h3>Full carp conditions</h3>
+    <table>
+      <tr><th style="width:34px">#</th><th>Rule</th></tr>
+      <tr><td>1</td><td><b>3 rods max</b>, one hooklink and one single hook each. <b>Barbs are permitted.</b></td></tr>
+      <tr><td>4</td><td><b>Zig rig: one rod only, lead max 50 g</b>; hooklinks over 30 cm must be mono or fluorocarbon.</td></tr>
+      <tr><td>7</td><td>Weigh sling with <b>rigid bars</b> required. Carrying fish in the net mesh is forbidden.</td></tr>
+      <tr><td>9</td><td><b>Bait boats are explicitly permitted.</b></td></tr>
+      <tr><td>12</td><td><b>Fish only as far as the centre buoys.</b> Very easy to overshoot with a boat.</td></tr>
+      <tr><td>13</td><td>Night anglers must light the swim, visible from 50 m.</td></tr>
+    </table>
+    <h3>General &amp; conduct</h3>
+    <ul>
+      <li>Buy the permit from the manager before fishing; it is non-transferable.</li>
+      <li>Fishing from the two long banks by all methods; the short end banks are <b>spinning and fly only</b>.</li>
+      <li>Mandatory kit: forceps, tape measure, <b>fish disinfectant</b>, fine-mesh net with <b>80 cm+ arms</b>, wet cradle mat, rigid-bar sling.</li>
+      <li><b>All fish returned</b>, including pike and catfish. Live and dead fish baits strictly forbidden.</li>
+      <li>Worms and maggots permitted June–September only.</li>
+      <li>Visitors in daylight only. <b>The venue is locked at night.</b></li>
+      <li>Solids in the Toi-Toi only; otherwise move 50 m from the lake. No cutting marginal vegetation.</li>
+      <li>Poor fish care means fishing terminated immediately, no refund, plus a ban.</li>
+    </ul>
+  </div>
+  <div class="lang-pl">
+    <h2>Regulamin i pięć pułapek</h2>
+    <p class="lede">Oficjalny regulamin po <a href="attachments/Nebesak_rybarsky_rad_PL.pdf" target="_blank">polsku</a> i <a href="attachments/Nebesak_rybarsky_rad_CZ.pdf" target="_blank">czesku</a>. Kara za złamanie wpisana w regulamin: <em>wyproszenie z łowiska bez zwrotu pieniędzy</em>.</p>
+    <h3>1 · Zakaz montaży na sztywno i półsztywno. Zakaz helikoptera.</h3>
+    <blockquote>Zákaz použití montáže na pevno! Montáž musí být průběžná, kdy po utržení rybě v tlamce zůstane pouze háček!</blockquote>
+    <p>Każdy ciężarek musi być przelotowy, tak żeby po urwaniu ryba miała w pysku <b>wyłącznie haczyk</b>. Klipsy, półsztywne inline oraz chod i helikopter — wszystko odpada.</p>
+    <h3>2 · Żyłka główna minimum 0,35 mm. Bez plecionki, leadcore i przyponu strzałowego.</h3>
+    <p>Wyłącznie żyłka lub fluorocarbon, <b>zmierzone, nie „na oko"</b>. Plecionka dozwolona tylko jako przypon pod ciężarkiem.</p>
+    <h3>3 · Żadnych markerów</h3>
+    <p>Markery, bojki, tyczki — wszystko zakazane. Mapuj sonarem z łódki i zapisuj miejsca w jej GPS, albo weź dwa punkty orientacyjne na brzegu i zaklipsuj żyłkę.</p>
+    <h3>4 · Nęcenie: tylko kulki i pellet, 3 kg na osobę na dobę</h3>
+    <p>Zakazane jako zanęta: kukurydza, wszystkie strączkowe, wszystkie zboża i ziarna, <b>oraz rzepak wymieniony z nazwy</b>.</p>
+    <h3>5 · Zakaz siatkowania. Ryba wraca w pięć minut.</h3>
+    <p>Żadnego przetrzymywania, nawet krótko, nawet do zdjęcia o świcie. Musisz umieć samodzielnie zważyć i sfotografować rybę po ciemku w niecałe pięć minut. Przećwicz to raz za dnia pierwszego dnia.</p>
+    <h3>Pełne warunki połowu karpi</h3>
+    <table>
+      <tr><th style="width:34px">#</th><th>Zasada</th></tr>
+      <tr><td>1</td><td><b>Maksymalnie 3 wędki</b>, każda z jednym przyponem i jednym haczykiem. <b>Zadziory dozwolone.</b></td></tr>
+      <tr><td>4</td><td><b>Zig: tylko jedna wędka, ciężarek maks. 50 g</b>; przypon powyżej 30 cm musi być z żyłki lub fluorocarbonu.</td></tr>
+      <tr><td>7</td><td>Wymagany worek do ważenia ze <b>sztywnymi drążkami</b>. Zakaz przenoszenia ryb w siatce podbieraka.</td></tr>
+      <tr><td>9</td><td><b>Łódki zanętowe są wprost dozwolone.</b></td></tr>
+      <tr><td>12</td><td><b>Łowić wolno tylko do bój na środku.</b> Bardzo łatwo przepłynąć za nie łódką.</td></tr>
+      <tr><td>13</td><td>Łowiący nocą musi mieć oświetlone stanowisko, widoczne z 50 m.</td></tr>
+    </table>
+    <h3>Zasady ogólne i zachowanie</h3>
+    <ul>
+      <li>Zezwolenie kupujesz u gospodarza przed łowieniem; jest imienne i nieprzenoszalne.</li>
+      <li>Z dwóch długich brzegów wszystkimi metodami; krótkie brzegi to <b>tylko spinning i mucha</b>.</li>
+      <li>Sprzęt obowiązkowy: peany, miarka, <b>płyn do dezynfekcji ryb</b>, podbierak z drobną siatką o <b>ramionach 80 cm+</b>, mokra mata typu kołyska, worek ze sztywnymi drążkami.</li>
+      <li><b>Wszystkie ryby wracają do wody</b>, łącznie ze szczupakiem i sumem. Żywiec i martwa rybka surowo zabronione.</li>
+      <li>Robaki i białe robaki dozwolone tylko od czerwca do września.</li>
+      <li>Odwiedzający tylko za dnia. <b>Łowisko jest nocą zamykane.</b></li>
+      <li>Potrzeby fizjologiczne: tylko Toi-Toi, poza tym min. 50 m od wody. Zakaz wycinania roślinności przybrzeżnej.</li>
+      <li>Nieostrożne obchodzenie się z rybą kończy łowienie natychmiast, bez zwrotu, plus zakaz wstępu.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== BATHYMETRY ===================== -->
+<section id="bathymetry">
+  <div class="lang-en"><h2>Bathymetry &amp; swims</h2></div>
+  <div class="lang-pl"><h2>Batymetria i stanowiska</h2></div>
+  <figure>
+    <img src="attachments/nebesak-swim-18-map.svg" alt="Bathymetric map of Jezero Nebesák with swim 18 marked">
+    <figcaption>
+      <span class="lang-en">Official soundings cross-referenced with the venue's sonar survey. Swim 18 marked in orange.</span>
+      <span class="lang-pl">Oficjalne pomiary głębokości zestawione z sonarowym pomiarem łowiska. Stanowisko 18 zaznaczone na pomarańczowo.</span>
+    </figcaption>
+  </figure>
+  <div class="lang-en">
+    <p>The venue publishes a cartoon swim map and a satellite sonar survey <b>rotated 90° from each other</b>. Cross-checking four independent features — car park, road, the 8 m hole and the shallow margin — confirms the alignment:</p>
+    <table>
+      <tr><th>Swim map</th><th>Real orientation</th></tr>
+      <tr><td>Top bank — swims 1–9</td><td><b>West bank</b> — the deep side</td></tr>
+      <tr><td>Bottom bank — swims 10–18</td><td><b>East bank</b> — shallow, along the road</td></tr>
+      <tr><td>Left end / right end</td><td>South / North</td></tr>
+    </table>
+    <h3>The three zones</h3>
+    <table>
+      <tr><th>Zone</th><th>Depth</th><th>When it works</th></tr>
+      <tr><td><b>A · Deep trough</b> (west, 5–9)</td><td>6–8 m</td><td>Stratified and oxygen-poor in late summer. Only genuinely fishable <em>after</em> the front mixes the lake.</td></tr>
+      <tr><td><b>B · Mid plateau</b> (both banks)</td><td>3.5–5 m</td><td><b>The banker. If in doubt, fish 4 m.</b> Where the thermocline meets the bed.</td></tr>
+      <tr><td><b>C · Shallow shelf</b> (east, 10–14)</td><td>1–3 m</td><td>Warm settled nights. First water killed by a cold front.</td></tr>
+    </table>
+    <p>The only hard structure in the lake is a set of <b>submerged stumps plus a jetty</b> between swims 14 and 15, on the 3–4 m contour.</p>
+  </div>
+  <div class="lang-pl">
+    <p>Łowisko publikuje rysunkową mapę stanowisk oraz satelitarny pomiar sonarowy, <b>obrócone względem siebie o 90°</b>. Sprawdzenie czterech niezależnych elementów — parkingu, drogi, dziury 8 m i płytkiego przybrzeża — potwierdza dopasowanie:</p>
+    <table>
+      <tr><th>Mapa stanowisk</th><th>Orientacja rzeczywista</th></tr>
+      <tr><td>Górny brzeg — stanowiska 1–9</td><td><b>Brzeg zachodni</b> — strona głęboka</td></tr>
+      <tr><td>Dolny brzeg — stanowiska 10–18</td><td><b>Brzeg wschodni</b> — płytki, wzdłuż drogi</td></tr>
+      <tr><td>Lewy / prawy kraniec</td><td>Południe / Północ</td></tr>
+    </table>
+    <h3>Trzy strefy</h3>
+    <table>
+      <tr><th>Strefa</th><th>Głębokość</th><th>Kiedy działa</th></tr>
+      <tr><td><b>A · Głęboka rynna</b> (zachód, 5–9)</td><td>6–8 m</td><td>Późnym latem rozwarstwiona i uboga w tlen. Naprawdę łowna dopiero <em>po</em> przemieszaniu jeziora przez front.</td></tr>
+      <tr><td><b>B · Płaskowyż środkowy</b> (oba brzegi)</td><td>3,5–5 m</td><td><b>Najpewniejsza. W razie wątpliwości łów na 4 m.</b> Tam termoklina styka się z dnem.</td></tr>
+      <tr><td><b>C · Płycizna</b> (wschód, 10–14)</td><td>1–3 m</td><td>Ciepłe, stabilne noce. Pierwsza woda zabijana przez front chłodny.</td></tr>
+    </table>
+    <p>Jedyna twarda struktura w jeziorze to <b>zatopione pniaki i pomost</b> między stanowiskami 14 i 15, na izobacie 3–4 m.</p>
+  </div>
+</section>
+
+<!-- ===================== SWIM 18 ===================== -->
+<section id="swim18">
+  <div class="lang-en">
+    <h2>Swim 18 — the plan</h2>
+    <p class="lede">Northernmost carp swim on the east bank. <b>4.0–4.6 m and almost perfectly flat</b>, running to roughly 4–5 m at the centre buoys.</p>
+    <div class="box good"><div class="t">Strength 1 — already on the best depth in the lake</div>
+      <p>The 3.5–5 m band is the most thermally stable, best-oxygenated water here in late summer. When the front arrives on the 25th and the fish relocate, <b>they relocate into your depth</b>. The lake comes to you.</p></div>
+    <div class="box good"><div class="t">Strength 2 — the sanctuary corner</div>
+      <p>The north end bank is <b>fly and spin only</b>, so no carp angler has ever baited it. That unpressured refuge sits directly beside you, and carp patrol out of it along your bank. You are on an interception point.</p></div>
+    <div class="box warn"><div class="t">Weakness — no feature</div>
+      <p>Flat, even bottom. Nothing gives a carp a reason to stop. <b>So your baited spot has to become the feature</b> — tight, well-defined, unmistakable.</p></div>
+    <h3>Rod placement</h3>
+    <table>
+      <tr><th>Rod</th><th>Where</th><th>Depth</th><th>Why</th></tr>
+      <tr><td><b>1 · Interception</b></td><td>Angled north, toward the fly-only corner</td><td>4–4.5 m</td><td>Cuts the patrol route out of the sanctuary</td></tr>
+      <tr><td><b>2 · The spot</b></td><td>Straight out, short of the buoys</td><td>4.5–5 m</td><td>Main baited spot — the manufactured feature</td></tr>
+      <tr><td><b>3 · Margin / zig</b></td><td>Tight to your own bank</td><td>3–4 m</td><td>Carp track the east margin at night</td></tr>
+    </table>
+    <p>Working range is roughly <b>40–70 m</b> to the buoy line. Sonar-map a fan before casting: on a flat bed you are hunting a firmer patch, a 20–30 cm depression, any subtle rise.</p>
+  </div>
+  <div class="lang-pl">
+    <h2>Stanowisko 18 — plan</h2>
+    <p class="lede">Najbardziej wysunięte na północ stanowisko karpiowe na brzegu wschodnim. <b>4,0–4,6 m i niemal idealnie płasko</b>, przy bojach około 4–5 m.</p>
+    <div class="box good"><div class="t">Atut 1 — siedzisz już na najlepszej głębokości w jeziorze</div>
+      <p>Przedział 3,5–5 m to najbardziej stabilna termicznie i najlepiej natleniona woda późnym latem. Kiedy 25. przyjdzie front i ryby zmienią miejsce, <b>przejdą właśnie na Twoją głębokość</b>. Jezioro samo przyjdzie do Ciebie.</p></div>
+    <div class="box good"><div class="t">Atut 2 — spokojny róg</div>
+      <p>Brzeg północny jest <b>tylko dla muchy i spinningu</b>, więc żaden karpiarz nigdy tam nie nęcił. Ta ostoja bez presji leży bezpośrednio obok Ciebie, a karpie wychodzą z niej wzdłuż Twojego brzegu. Jesteś na szlaku przejścia ryb.</p></div>
+    <div class="box warn"><div class="t">Słabość — brak struktury</div>
+      <p>Płaskie, równe dno. Nic nie daje karpiowi powodu, żeby się zatrzymać. <b>Dlatego to Twoje zanęcone miejsce musi stać się strukturą</b> — ciasne, wyraźne, nie do pomylenia.</p></div>
+    <h3>Ustawienie wędek</h3>
+    <table>
+      <tr><th>Wędka</th><th>Gdzie</th><th>Głębokość</th><th>Dlaczego</th></tr>
+      <tr><td><b>1 · Przechwytująca</b></td><td>Na północ, w stronę rogu bez presji</td><td>4–4,5 m</td><td>Przecina szlak wyjścia z ostoi</td></tr>
+      <tr><td><b>2 · Na miejscu</b></td><td>Prosto przed siebie, przed bojami</td><td>4,5–5 m</td><td>Główne zanęcone miejsce — sztuczna struktura</td></tr>
+      <tr><td><b>3 · Przybrzeżna / zig</b></td><td>Blisko własnego brzegu</td><td>3–4 m</td><td>Karpie chodzą nocą wzdłuż brzegu wschodniego</td></tr>
+    </table>
+    <p>Zasięg roboczy to około <b>40–70 m</b> do linii bój. Przed zarzuceniem zrób wachlarz sonarem: na płaskim dnie szukasz twardszego miejsca, zagłębienia 20–30 cm, delikatnego wypłycenia.</p>
+  </div>
+</section>
+
+<!-- ===================== SULPHUR ===================== -->
+<section id="sulphur">
+  <div class="lang-en">
+    <h2>The sulphur problem</h2>
+    <p class="lede">The single most important finding, and it falls in exactly this calendar window.</p>
+    <p>Nebesák sits on a <b>former coal-mine subsidence pit</b>. In late summer the deep basin stratifies, the bottom layer loses its oxygen, and bacteria in the sediment produce <b>hydrogen sulphide</b>. The water yellows, goes turbid, and feeding stops across the whole venue.</p>
+    <blockquote>The whole bank is literally yellow. Apparently it's sulphur. The water is completely turbid — you can't see anything below us. And before, it was practically transparent.
+    <cite>Stawicki Rafał, filmed on this lake, early August 2025</cite></blockquote>
+    <blockquote>Across the whole fishery very few fish are being caught. Maybe one a day for somebody, and that's rare.
+    <cite>Same session — six days, two anglers, six fish between them</cite></blockquote>
+    <div class="box good"><div class="t">Swim 18 is the right place to sit this out</div>
+      <p>It is a deep-basin problem. You are on 4–4.6 m at the far north end, about as far from the 7–8 m trough as a carp angler can get. Anglers on swims 5–9 are camped directly on the source.</p></div>
+    <div class="box crit"><div class="t">The cold front cuts both ways</div>
+      <p>The 25 August crash is what breaks the stratification. In a normal lake that re-oxygenates the depths. <b>In a sulphur pit, a turnover can also drag H₂S up through the water column</b> and cause a hard 24–48 hour shutdown.</p></div>
+    <h3>Check every morning</h3>
+    <ul>
+      <li>Yellow streaks or slicks on the surface, yellow colour along the margin</li>
+      <li>Water suddenly turbid when it was clear</li>
+      <li>Rotten-egg smell, especially at dawn</li>
+      <li>Fish releasing milt out of spawning season</li>
+    </ul>
+    <p><b>If you see them:</b> go as shallow and as windward as you can, fish the upper layers, and put nothing on the bottom in deep water.</p>
+  </div>
+  <div class="lang-pl">
+    <h2>Problem siarki</h2>
+    <p class="lede">Najważniejsze odkrycie z całej analizy, i wypada dokładnie w tym oknie kalendarzowym.</p>
+    <p>Nebesák leży w <b>zapadlisku po kopalni węgla</b>. Późnym latem głęboka niecka się rozwarstwia, przy dnie znika tlen, a bakterie w osadzie produkują <b>siarkowodór</b>. Woda żółknie, mętnieje, a żerowanie ustaje na całym łowisku.</p>
+    <blockquote>Cały brzeg dosłownie jest żółty. Podobno to jest siarka. Woda jest cała mętna, nic nie widać pod nami. A wcześniej była przezroczysta praktycznie.
+    <cite>Stawicki Rafał, nagrane na tym jeziorze, początek sierpnia 2025</cite></blockquote>
+    <blockquote>Na całym łowisku bardzo mało ryb jest złowionych. Praktycznie może jedna dziennie u kogoś, ale to rzadkość.
+    <cite>Ta sama zasiadka — sześć dni, dwóch wędkarzy, sześć ryb łącznie</cite></blockquote>
+    <div class="box good"><div class="t">Stanowisko 18 to dobre miejsce, żeby to przeczekać</div>
+      <p>To problem głębokiej niecki. Jesteś na 4–4,6 m na północnym krańcu, mniej więcej najdalej od rynny 7–8 m, jak karpiarz może usiąść. Kto siedzi na 5–9, siedzi wprost nad źródłem.</p></div>
+    <div class="box crit"><div class="t">Front chłodny działa w dwie strony</div>
+      <p>Załamanie 25 sierpnia jest tym, co przerywa rozwarstwienie. W normalnym jeziorze to dotlenia głębiny. <b>W niecce z siarką przemieszanie potrafi też wyciągnąć siarkowodór w górę</b> i spowodować twarde 24–48 godzin bez brań.</p></div>
+    <h3>Sprawdzaj każdego ranka</h3>
+    <ul>
+      <li>Żółte smugi na powierzchni, żółty kolor przy brzegu</li>
+      <li>Woda nagle mętna, choć wcześniej była czysta</li>
+      <li>Zapach zgniłych jaj, zwłaszcza o świcie</li>
+      <li>Ryby wypuszczające mlecz poza sezonem tarła</li>
+    </ul>
+    <p><b>Jeśli to widzisz:</b> idź tak płytko i tak pod wiatr, jak się da, łów w górnych warstwach i nie kładź nic przy dnie na głębokiej wodzie.</p>
+  </div>
+</section>
+
+<!-- ===================== CORRECTIONS ===================== -->
+<section id="corrections">
+  <div class="lang-en">
+    <h2>Where the research corrected me</h2>
+    <p class="lede">Three pieces of the original plan were wrong. The evidence comes from anglers who actually fished this water.</p>
+    <table>
+      <tr><th style="width:28%">Original plan</th><th style="width:28%">Corrected</th><th>Evidence</th></tr>
+      <tr><td>Bait lightly — pressured, wary fish, ~1–1.5 kg/day</td><td><b>Bait heavily. Spend the 3 kg/day.</b></td><td>Two anglers, independently, got bites almost immediately after <em>increasing</em> bait during a slow spell. The record holder: <em>"I put a lot in. I don't skimp."</em></td></tr>
+      <tr><td>Zig rigs are the centrepiece in summer heat</td><td><b>Zigs failed here in August.</b> One option, not the plan.</td><td>Shoals of up to <b>40 carp</b> sunbathing on the surface every day for a week — and not one take. Zigs <em>did</em> produce a 20 kg+ fish in early spring.</td></tr>
+      <tr><td>Hooklinks 20–25 cm</td><td><b>Go long — 25–35 cm and beyond.</b></td><td><em>"We were given that tip, and immediately after we changed, there was a fish."</em> The 13 kg fish came on a very long hooklink.</td></tr>
+    </table>
+    <div class="box info"><div class="t">Publication date is not session date</div>
+      <p>The NLT film published in August 2025 is actually a <b>May</b> session (night frosts, −2 °C). Stawicki's film published 2 September is an <b>early-August</b> session. Sessions were dated from content, not metadata.</p></div>
+  </div>
+  <div class="lang-pl">
+    <h2>Gdzie się myliłem</h2>
+    <p class="lede">Trzy elementy pierwotnego planu okazały się błędne. Dowody pochodzą od wędkarzy, którzy realnie łowili na tej wodzie.</p>
+    <table>
+      <tr><th style="width:28%">Pierwotny plan</th><th style="width:28%">Po korekcie</th><th>Dowód</th></tr>
+      <tr><td>Nęcić oszczędnie — ryby pod presją, ostrożne, ~1–1,5 kg/dobę</td><td><b>Nęcić mocno. Wykorzystać 3 kg/dobę.</b></td><td>Dwóch wędkarzy, niezależnie, dostało brania niemal natychmiast po <em>zwiększeniu</em> zanęty w słabym okresie. Rekordzista: <em>„Sypie naprawdę dużo. Nie szczypię się."</em></td></tr>
+      <tr><td>Zig jako podstawa w letnim upale</td><td><b>Zig zawiódł tu w sierpniu.</b> Jedna z opcji, nie plan.</td><td>Ławice do <b>40 karpi</b> wygrzewały się przy powierzchni codziennie przez tydzień — i ani jednego brania. Zig <em>zadziałał</em> na ryby +20 kg wczesną wiosną.</td></tr>
+      <tr><td>Przypony 20–25 cm</td><td><b>Wydłużyć — 25–35 cm i więcej.</b></td><td><em>„Dostaliśmy taką wskazówkę i od razu potem jak to zmieniliśmy, praktycznie była ryba."</em> Ryba 13 kg wyszła na bardzo długim przyponie.</td></tr>
+    </table>
+    <div class="box info"><div class="t">Data publikacji to nie data zasiadki</div>
+      <p>Film NLT opublikowany w sierpniu 2025 to w rzeczywistości zasiadka <b>majowa</b> (przymrozki, −2 °C). Film Stawickiego opublikowany 2 września to zasiadka z <b>początku sierpnia</b>. Daty ustaliłem z treści, nie z metadanych.</p></div>
+  </div>
+</section>
+
+<!-- ===================== TACTICS ===================== -->
+<section id="tactics">
+  <div class="lang-en">
+    <h2>Local tactics that work</h2>
+    <ul>
+      <li><b>Fish the arches on the sounder, not just the contours.</b> <em>"You see a lot of thick, fat arches and it's worth dropping a rig on them — even though classically it's nice to fish the drop-offs."</em> On a flat swim this is your biggest edge.</li>
+      <li><b>The record holder moved off the drop-off onto flat ground</b> because the sounder showed more fish there. Swim 18's flat bottom is not a handicap.</li>
+      <li><b>Rebuild every rod twice a day</b> — around 09:00–10:00 and again before dark. Fresh rigs, fresh bait, fresh PVA bags. <em>"Rigs matter as much as swim choice."</em></li>
+      <li><b>Ronnie rig with a pop-up out-caught everything else.</b> On a running lead it is legal; on a lead clip it is not.</li>
+      <li><b>Bite times cluster at 22:00–23:00, ~04:00 and ~11:00.</b> Several came in bright midday sun. Don't write off daylight.</li>
+      <li><b>Bright, varied hookbait colours</b> — white, yellow, pink, purple.</li>
+      <li><b>Salt as an attractor.</b> Legal, and barely touches the daily allowance.</li>
+      <li><b>Cut back 5–7 m of mainline before you travel.</b> With no leaders permitted, that end section takes all the stress.</li>
+      <li><b>Expect nuisance sturgeon</b>, and fish that fight for up to 40 minutes.</li>
+    </ul>
+  </div>
+  <div class="lang-pl">
+    <h2>Taktyki, które tu działają</h2>
+    <ul>
+      <li><b>Łów na łuki z echosondy, nie tylko na izobaty.</b> <em>„Widzimy bardzo dużo grubych, tłustych łuków i warto na to zrzucić zestaw — pomimo tego, że klasycznie fajnie łowić na spadach."</em> Na płaskim stanowisku to Twoja największa przewaga.</li>
+      <li><b>Rekordzista przeniósł zestawy ze spadu na płaskie</b>, bo sonda pokazywała tam więcej ryb. Płaskie dno stanowiska 18 nie jest wadą.</li>
+      <li><b>Przebudowuj wszystkie wędki dwa razy dziennie</b> — około 9:00–10:00 i ponownie przed zmrokiem. Świeże zestawy, świeża zanęta, nowe PVA. <em>„Zestawy są równie ważne jak miejscówka."</em></li>
+      <li><b>Ronnie rig z popupem złowił najwięcej.</b> Na ciężarku przelotowym jest zgodny z regulaminem, na klipsie już nie.</li>
+      <li><b>Godziny brań skupiają się o 22:00–23:00, ~4:00 i ~11:00.</b> Kilka brań przyszło w pełnym słońcu w środku dnia. Nie odpuszczaj dnia.</li>
+      <li><b>Jasne, zróżnicowane kolory przynęt</b> — biały, żółty, różowy, fioletowy.</li>
+      <li><b>Sól jako atraktor.</b> Legalna i praktycznie nie obciąża limitu.</li>
+      <li><b>Obetnij 5–7 m końcówki żyłki przed wyjazdem.</b> Bez dozwolonych liderów to ten odcinek przyjmuje całe obciążenie.</li>
+      <li><b>Licz się z jesiotrami</b> i z rybami walczącymi nawet 40 minut.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== BAIT ===================== -->
+<section id="bait">
+  <div class="lang-en">
+    <h2>Bait plan</h2>
+    <p class="lede">Feed is <b>boilies and pellets only</b>, capped at 3 kg per person per day. No corn, no particles, no hemp, no grain, no rapeseed.</p>
+    <table>
+      <tr><th>Item</th><th>Qty</th><th>Purpose</th></tr>
+      <tr><td>Fishmeal / high-oil boilie, 16–20 mm</td><td>4–5 kg</td><td>Main feed for the warm start</td></tr>
+      <tr><td>Birdfood or fruity boilie, 14–16 mm</td><td>3 kg</td><td>Main feed after the cold front</td></tr>
+      <tr><td>Matching pellets, 4–8 mm</td><td>3 kg</td><td>Spot-building, PVA bags, boat hopper</td></tr>
+      <tr><td>Fine pellet, 2–3 mm</td><td>1 kg</td><td>Pulls fish down onto the spot</td></tr>
+      <tr><td>Pop-ups, wafters, zig foams</td><td>6–8 pots</td><td>Hookbaits — include white, yellow, pink</td></tr>
+      <tr><td>Liquids + salt</td><td>~750 ml</td><td>Glugging and boosting</td></tr>
+    </table>
+    <h3>Phasing</h3>
+    <ul>
+      <li><b>24–25 Aug (warm):</b> high-oil fishmeal, <b>~2–2.5 kg/day</b>, front-loaded onto the pre-frontal window.</li>
+      <li><b>25 Aug (the front):</b> reduce but do not stop — <b>~1 kg</b>. Keep one properly baited spot alive.</li>
+      <li><b>26 Aug (searching):</b> small parcels across several spots, ~1–1.5 kg. Switch to the lower-oil, sweeter profile.</li>
+      <li><b>27–28 Aug:</b> commit — rebuild the best spot properly, ~2–2.5 kg/day.</li>
+      <li><b>29 Aug:</b> fish out what's there. Don't bait a swim you're leaving.</li>
+    </ul>
+    <p><b>Baits that caught here:</b> Masiv Scarlett (22 mm sinker, 11 mm pop-up doubles), Masiv pineapple pop-up 14 mm, Milky Cream pop-up, NLT "whisky" and "carp cola" snowmen, Aller pellet with Aller90 boilies.</p>
+  </div>
+  <div class="lang-pl">
+    <h2>Plan nęcenia</h2>
+    <p class="lede">Zanęta to <b>wyłącznie kulki i pellet</b>, limit 3 kg na osobę na dobę. Bez kukurydzy, ziaren, konopi, zbóż i rzepaku.</p>
+    <table>
+      <tr><th>Pozycja</th><th>Ilość</th><th>Do czego</th></tr>
+      <tr><td>Kulki rybne / wysokoolejowe, 16–20 mm</td><td>4–5 kg</td><td>Główna zanęta na ciepły początek</td></tr>
+      <tr><td>Kulki birdfood lub owocowe, 14–16 mm</td><td>3 kg</td><td>Główna zanęta po froncie chłodnym</td></tr>
+      <tr><td>Pellet dopasowany, 4–8 mm</td><td>3 kg</td><td>Budowanie miejsca, PVA, kosz łódki</td></tr>
+      <tr><td>Pellet drobny, 2–3 mm</td><td>1 kg</td><td>Ściąga ryby do dna na miejscu</td></tr>
+      <tr><td>Popupy, waftery, pianki na ziga</td><td>6–8 opak.</td><td>Przynęty — w tym biały, żółty, różowy</td></tr>
+      <tr><td>Płyny + sól</td><td>~750 ml</td><td>Zalewanie i wzmacnianie</td></tr>
+    </table>
+    <h3>Fazy</h3>
+    <ul>
+      <li><b>24–25 VIII (ciepło):</b> kulki rybne wysokoolejowe, <b>~2–2,5 kg/dobę</b>, z naciskiem na okno przedfrontowe.</li>
+      <li><b>25 VIII (front):</b> ogranicz, ale nie przerywaj — <b>~1 kg</b>. Utrzymaj jedno porządnie zanęcone miejsce.</li>
+      <li><b>26 VIII (szukanie):</b> małe porcje na kilku miejscach, ~1–1,5 kg. Przejdź na profil mniej oleisty i słodszy.</li>
+      <li><b>27–28 VIII:</b> zainwestuj — odbuduj porządnie najlepsze miejsce, ~2–2,5 kg/dobę.</li>
+      <li><b>29 VIII:</b> dołów to, co jest. Nie nęć stanowiska, które opuszczasz.</li>
+    </ul>
+    <p><b>Przynęty, które tu brały:</b> Masiv Scarlett (22 mm tonąca, dwa popupy 11 mm), Masiv ananas popup 14 mm, Milky Cream popup, bałwanki NLT „whisky" i „carp cola", pellet Aller z kulkami Aller90.</p>
+  </div>
+</section>
+
+<!-- ===================== RIGS ===================== -->
+<section id="rigs">
+  <div class="lang-en">
+    <h2>Rig plan</h2>
+    <p class="lede">Everything hangs off one idea: <b>the lead must be free to leave the line</b>, and the hooklink should be your weakest point.</p>
+    <h3>Default — running lead + Ronnie / pop-up</h3>
+    <p>Mainline 0.35 mm mono → run ring or free-sliding lead (2.5–3.5 oz) → soft buffer bead (never a tight tail rubber) → size 8 swivel → <b>25–35 cm hooklink</b> → size 4–6 <b>barbed</b> hook → pop-up or wafter.</p>
+    <div class="box info"><div class="t">Running leads change your bite indication</div>
+      <p>No bolt effect means fewer screaming runs and more drop-backs and slow lifts. <b>Fish tight lines</b>, heavier bobbins, sensitive alarms — and be ready to strike.</p></div>
+    <h3>The zig — one rod only</h3>
+    <p>Lead <b>max 50 g</b>; hooklinks over 30 cm must be mono or fluorocarbon. In 4–4.6 m you only need <b>1.5–2.5 m</b> of hooklink to fish mid-water, far more manageable than the 6 m needed on the deep bank. Deploy after the front, not during the heat.</p>
+    <h3>Compliance sweep before packing</h3>
+    <ul>
+      <li>All reels on mono/fluoro ≥ 0.35 mm — measured</li>
+      <li>All leadcore, shock leaders and lead clips removed from the bag</li>
+      <li>Run rings, free-running leads, soft buffer beads — plenty</li>
+      <li>Hooklink material weaker than the mainline, in long lengths</li>
+      <li>Dedicated ≤50 g leads for the zig rod</li>
+    </ul>
+  </div>
+  <div class="lang-pl">
+    <h2>Zestawy</h2>
+    <p class="lede">Wszystko opiera się na jednej zasadzie: <b>ciężarek musi móc zejść z żyłki</b>, a przypon ma być najsłabszym ogniwem.</p>
+    <h3>Podstawa — ciężarek przelotowy + Ronnie / popup</h3>
+    <p>Żyłka główna 0,35 mm → pierścień przelotowy lub swobodnie ślizgający się ciężarek (70–100 g) → miękki koralik buforowy (nigdy ciasna gumka) → krętlik nr 8 → <b>przypon 25–35 cm</b> → haczyk nr 4–6 <b>z zadziorem</b> → popup lub wafter.</p>
+    <div class="box info"><div class="t">Przelotowy ciężarek zmienia sygnalizację brań</div>
+      <p>Brak efektu samozacięcia oznacza mniej szarpanych odjazdów, a więcej opadów sygnalizatora i powolnych podniesień. <b>Łów na napiętą żyłkę</b>, cięższe swingery, czułe sygnalizatory — i bądź gotów zaciąć.</p></div>
+    <h3>Zig — tylko jedna wędka</h3>
+    <p>Ciężarek <b>maks. 50 g</b>; przypon powyżej 30 cm musi być z żyłki lub fluorocarbonu. Przy 4–4,6 m wystarczy <b>1,5–2,5 m</b> przyponu, żeby łowić w połowie toni — dużo wygodniej niż 6 m potrzebne przy głębokim brzegu. Wystaw po froncie, nie w upale.</p>
+    <h3>Kontrola zgodności przed pakowaniem</h3>
+    <ul>
+      <li>Wszystkie kołowrotki na żyłce/fluoro ≥ 0,35 mm — zmierzone</li>
+      <li>Cały leadcore, przypony strzałowe i klipsy wyjęte z torby</li>
+      <li>Pierścienie przelotowe, ciężarki przelotowe, miękkie koraliki — z zapasem</li>
+      <li>Materiał na przypony słabszy niż żyłka główna, w długich odcinkach</li>
+      <li>Osobne ciężarki ≤50 g na wędkę zigową</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== WEATHER ===================== -->
+<section id="weather">
+  <div class="lang-en"><h2>Weather &amp; day by day</h2>
+    <div class="box warn"><div class="t">Forecast confidence</div>
+      <p>Pulled 7–12 days out. The <em>pattern</em> — a warm spell broken by a cold front — is reasonably trustworthy; the exact timing will shift. Re-check two days before and revise.</p></div>
+    <table>
+      <tr><th>Date</th><th>Max °C</th><th>Rain</th><th>Wind</th><th>Plan</th></tr>
+      <tr><td><b>Mon 24</b></td><td>28.4</td><td>0.6 mm</td><td>ESE</td><td>Slow afternoon — use it to map. <b>Fish hard from dusk. The #1 window.</b></td></tr>
+      <tr><td><b>Tue 25</b></td><td>18.5 ⬇</td><td>16.5 mm</td><td>NE</td><td>Fish drop into 4–5 m — your depth. Hold position, reduce bait, expect a quiet spell.</td></tr>
+      <tr><td><b>Wed 26</b></td><td>18.4</td><td>6.3 mm</td><td>NW</td><td>Searching day. Vary distance. Daytime bites are back on.</td></tr>
+      <tr><td><b>Thu 27</b></td><td>20.9</td><td>0.6 mm</td><td>NE</td><td>Settled, pressure rising. Commit bait. Dawn and dusk are sharp.</td></tr>
+      <tr><td><b>Fri 28</b></td><td>23.4</td><td>12.3 mm</td><td><b>S</b></td><td><b>Second-best window — the south wind blows into your corner.</b> Lake fills with weekend anglers.</td></tr>
+      <tr><td><b>Sat 29</b></td><td>16.3</td><td>32.7 mm</td><td>NW</td><td>Fish the dawn, then pack between the worst of the rain.</td></tr>
+    </table>
+    <div class="box good"><div class="t">The single most important timing call</div>
+      <p><b>The best fishing of the week is the night of the 24th into dawn on the 25th</b> — falling pressure ahead of the front, on the last warm night. Confirmed on film: <em>"we're glad they finally started feeding hard before the weather change."</em></p></div>
+  </div>
+  <div class="lang-pl"><h2>Pogoda dzień po dniu</h2>
+    <div class="box warn"><div class="t">Pewność prognozy</div>
+      <p>Pobrana 7–12 dni wcześniej. <em>Wzorzec</em> — ciepły okres przerwany frontem chłodnym — jest w miarę pewny; dokładny czas się przesunie. Sprawdź ponownie dwa dni przed i skoryguj.</p></div>
+    <table>
+      <tr><th>Data</th><th>Maks °C</th><th>Deszcz</th><th>Wiatr</th><th>Plan</th></tr>
+      <tr><td><b>Pon 24</b></td><td>28,4</td><td>0,6 mm</td><td>ESE</td><td>Wolne popołudnie — wykorzystaj na mapowanie. <b>Łów mocno od zmierzchu. Okno nr 1.</b></td></tr>
+      <tr><td><b>Wt 25</b></td><td>18,5 ⬇</td><td>16,5 mm</td><td>NE</td><td>Ryby schodzą na 4–5 m — Twoja głębokość. Nie przestawiaj wędek, ogranicz zanętę, licz się z ciszą.</td></tr>
+      <tr><td><b>Śr 26</b></td><td>18,4</td><td>6,3 mm</td><td>NW</td><td>Dzień szukania. Zmieniaj odległość. Wracają brania w dzień.</td></tr>
+      <tr><td><b>Czw 27</b></td><td>20,9</td><td>0,6 mm</td><td>NE</td><td>Stabilnie, ciśnienie rośnie. Zainwestuj w zanętę. Świt i zmierzch bardzo wyraźne.</td></tr>
+      <tr><td><b>Pt 28</b></td><td>23,4</td><td>12,3 mm</td><td><b>S</b></td><td><b>Drugie najlepsze okno — wiatr z południa wieje wprost w Twój róg.</b> Łowisko zapełnia się weekendowo.</td></tr>
+      <tr><td><b>Sob 29</b></td><td>16,3</td><td>32,7 mm</td><td>NW</td><td>Łów o świcie, potem pakuj się między największymi opadami.</td></tr>
+    </table>
+    <div class="box good"><div class="t">Najważniejsza decyzja czasowa</div>
+      <p><b>Najlepsze łowienie tygodnia to noc z 24. na świt 25.</b> — spadające ciśnienie przed frontem, w ostatnią ciepłą noc. Potwierdzone na filmie: <em>„cieszymy się, że przed zmianą pogody wreszcie tak ruszyły na ostro."</em></p></div>
+  </div>
+</section>
+
+<!-- ===================== LOGISTICS ===================== -->
+<section id="logistics">
+  <div class="lang-en">
+    <h2>Logistics</h2>
+    <div class="box crit"><div class="t">No running water, and no showers</div>
+      <p>The official site lists, under what you will <em>not</em> find in the cabins: <b>"Přívod vody (ani u správce jezera)"</b> — water supply, not even at the manager's. Toilets are Toi-Toi units only.</p>
+      <p><b>Carry 20–25 l for drinking and cooking, plus another 15–25 l for washing.</b></p></div>
+    <h3>Washing</h3>
+    <ul>
+      <li><b>Solar shower bag (15–20 l)</b> — the practical answer. 28 °C on the 24th heats it well; from the 25th expect little.</li>
+      <li><b>12 V camping shower pump</b> from a canister — cold but effective.</li>
+      <li>Indoor pool Šumbark, Havířov: <b>closed 1 July – 31 August 2026</b>.</li>
+      <li>Outdoor pool Jindřich: shuts in persistent rain and below 17 °C — assume unavailable.</li>
+      <li>Wash 50 m back from the bank with biodegradable soap.</li>
+    </ul>
+    <h3>Power &amp; cabins</h3>
+    <p>No 230 V on site. Cabins have a <b>12 V DC socket only</b>; car fridges, inverters and heaters are banned from them. <b>Bring your own blanket</b> if you book one — it is checked.</p>
+  </div>
+  <div class="lang-pl">
+    <h2>Logistyka</h2>
+    <div class="box crit"><div class="t">Brak bieżącej wody i brak prysznica</div>
+      <p>Oficjalna strona wymienia, czego w domkach <em>nie</em> znajdziesz: <b>„Přívod vody (ani u správce jezera)"</b> — doprowadzenia wody, ani u gospodarza. Toalety to wyłącznie Toi-Toi.</p>
+      <p><b>Zabierz 20–25 l na picie i gotowanie oraz dodatkowe 15–25 l na mycie.</b></p></div>
+    <h3>Mycie</h3>
+    <ul>
+      <li><b>Prysznic solarny (worek 15–20 l)</b> — rozwiązanie praktyczne. 24. przy 28 °C nagrzeje się dobrze; od 25. raczej nie.</li>
+      <li><b>Prysznic turystyczny 12 V z pompką</b> z kanistra — zimno, ale skutecznie.</li>
+      <li>Kryty basen Šumbark w Hawierzowie: <b>zamknięty 1 lipca – 31 sierpnia 2026</b>.</li>
+      <li>Kąpielisko Jindřich: zamykane przy ciągłym deszczu i poniżej 17 °C — zakładaj, że niedostępne.</li>
+      <li>Myj się 50 m od brzegu, mydłem biodegradowalnym.</li>
+    </ul>
+    <h3>Prąd i domki</h3>
+    <p>Na terenie nie ma 230 V. Domki mają <b>wyłącznie gniazdo 12 V DC</b>; lodówki samochodowe, przetwornice i grzejniki są w nich zakazane. <b>Zabierz własny koc</b>, jeśli rezerwujesz domek — to jest sprawdzane.</p>
+  </div>
+  <div class="lang-en"><h3>Shops</h3></div>
+  <div class="lang-pl"><h3>Sklepy</h3></div>
+  <table>
+    <tr><th><span class="lang-en">Shop</span><span class="lang-pl">Sklep</span></th><th><span class="lang-en">Distance</span><span class="lang-pl">Odległość</span></th><th><span class="lang-en">Hours</span><span class="lang-pl">Godziny</span></th></tr>
+    <tr><td>Potraviny Míša</td><td>~0,9 km</td><td><span class="lang-en">not recorded</span><span class="lang-pl">brak danych</span></td></tr>
+    <tr><td><b>Hruška</b>, Těrlická 1280, Horní Suchá</td><td>~1,1 km</td><td>Pn–Pt 06:30–18:30 · Sob–Nd 07:00–15:00</td></tr>
+    <tr><td>Globus, Havířov</td><td>~3,1 km</td><td>08:00–21:00</td></tr>
+    <tr><td><b>Kaufland</b>, Havířov</td><td>~3,3 km</td><td>07:00–22:00</td></tr>
+    <tr><td><b>Tesco Extra</b>, Havířov</td><td>~4,4 km</td><td>06:00–22:00</td></tr>
+  </table>
+  <p>
+    <span class="lang-en">Straight-line distances; add 20–30% by road. <b>Do the main shop on the way in on the 24th and buy all your water there.</b></span>
+    <span class="lang-pl">Odległości w linii prostej; drogą dolicz 20–30%. <b>Duże zakupy zrób w drodze na łowisko 24. i tam kup całą wodę.</b></span>
+  </p>
+</section>
+
+<!-- ===================== GEAR ===================== -->
+<section id="gear">
+  <div class="lang-en">
+    <h2>Gear checklist</h2>
+    <h3>Mandatory by the rulebook</h3>
+    <ul>
+      <li>Landing net, fine mesh, <b>arms ≥ 80 cm</b></li>
+      <li>Cradle-type unhooking mat, kept wet</li>
+      <li>Weigh sling <b>with rigid bars</b></li>
+      <li><b>Fish disinfectant</b>, forceps, tape measure</li>
+      <li>Bank light visible from 50 m</li>
+    </ul>
+    <h3>Leave at home — illegal or useless here</h3>
+    <ul>
+      <li>Corn, hemp, tigers, any particle or seed mix</li>
+      <li>Leadcore, shock leaders, braided mainline, lead clips, chod components</li>
+      <li>Marker floats, spod markers, any buoy</li>
+      <li>Keepnets and retention sacks</li>
+      <li>Mainline under 0.35 mm</li>
+    </ul>
+    <h3>Easy to forget</h3>
+    <p>All your water · power bank (no 230 V) · own blanket for the cabin · CZK in cash · spare bait-boat and sounder batteries · dry clothes sealed in a dry bag · camera tripod for solo weigh-and-photo.</p>
+  </div>
+  <div class="lang-pl">
+    <h2>Lista sprzętu</h2>
+    <h3>Obowiązkowe według regulaminu</h3>
+    <ul>
+      <li>Podbierak z drobną siatką, <b>ramiona ≥ 80 cm</b></li>
+      <li>Mata typu kołyska, utrzymywana mokra</li>
+      <li>Worek do ważenia <b>ze sztywnymi drążkami</b></li>
+      <li><b>Płyn do dezynfekcji ryb</b>, peany, miarka</li>
+      <li>Światło na stanowisku widoczne z 50 m</li>
+    </ul>
+    <h3>Zostaw w domu — nielegalne albo bezużyteczne</h3>
+    <ul>
+      <li>Kukurydza, konopie, orzechy tygrysie, każdy mix ziarnowy</li>
+      <li>Leadcore, przypony strzałowe, plecionka jako żyłka główna, klipsy, elementy chodowe</li>
+      <li>Markery, bojki, tyczki</li>
+      <li>Siatki i worki do przetrzymywania</li>
+      <li>Żyłka cieńsza niż 0,35 mm</li>
+    </ul>
+    <h3>Łatwo zapomnieć</h3>
+    <p>Cała woda · powerbank (brak 230 V) · własny koc do domku · gotówka w CZK · zapasowe akumulatory do łódki i sondy · suche ubranie w worku wodoszczelnym · statyw do samodzielnego ważenia i zdjęć.</p>
+  </div>
+</section>
+
+<!-- ===================== QUESTIONS ===================== -->
+<section id="questions">
+  <div class="lang-en">
+    <h2>Open questions for the manager</h2>
+    <p class="lede">Genuine gaps between rules, or conflicts between the rulebook and what anglers do on film. Get a verbal ruling when you buy the permit and you are covered.</p>
+    <table>
+      <tr><th style="width:38%">Question</th><th>Why it matters</th></tr>
+      <tr><td><b>"Jak teraz wygląda woda? Czy jest problem z siarką?"</b></td><td>How's the water, is there a sulphur problem? He will know the current state — it could change your tactics entirely.</td></tr>
+      <tr><td><b>Is rapeseed allowed?</b></td><td>The lake-record holder says on film <em>"the only grain that's allowed is rapeseed"</em>. The rulebook bans it by name. A direct contradiction.</td></tr>
+      <tr><td><b>Is a thick mono leader acceptable?</b></td><td>He uses 0.70 mm mono as a shock-leader substitute. The rulebook bans <em>šňůra</em> — cord/braid — which may not cover mono.</td></tr>
+      <tr><td><b>Does a safety lead clip count as running?</b></td><td>He uses an Avid safe clip. The rulebook demands a running lead.</td></tr>
+      <tr><td><b>Corn or worm as a hookbait?</b></td><td>The ban is written as a <em>feeding</em> ban, and worms are permitted June–September.</td></tr>
+      <tr><td><b>PVA bags — legal? Do contents count toward 3 kg?</b></td><td>Not mentioned in the rules, but used on film with a bait boat.</td></tr>
+      <tr><td><b>Solo pricing on a reserved swim?</b></td><td>The booking system prices every swim as two anglers / six rods.</td></tr>
+    </table>
+  </div>
+  <div class="lang-pl">
+    <h2>Pytania do gospodarza</h2>
+    <p class="lede">Realne luki w regulaminie albo sprzeczności między regulaminem a tym, co wędkarze robią na filmach. Uzyskaj ustną odpowiedź przy kupnie zezwolenia i jesteś kryty.</p>
+    <table>
+      <tr><th style="width:38%">Pytanie</th><th>Dlaczego to ważne</th></tr>
+      <tr><td><b>„Jak teraz wygląda woda? Czy jest problem z siarką?"</b></td><td>Gospodarz zna bieżący stan — odpowiedź może całkowicie zmienić Twoją taktykę.</td></tr>
+      <tr><td><b>Czy rzepik jest dozwolony?</b></td><td>Rekordzista łowiska mówi na filmie: <em>„jedyne ziarno, jakie jest, to rzepik"</em>. Regulamin zakazuje go z nazwy. Sprzeczność wprost.</td></tr>
+      <tr><td><b>Czy gruba żyłka jako lider przejdzie?</b></td><td>Używa mono 0,70 mm zamiast strzałówki. Regulamin zakazuje <em>šňůra</em> — sznura/plecionki — co może nie obejmować żyłki.</td></tr>
+      <tr><td><b>Czy bezpieczny klips liczy się jako przelotowy?</b></td><td>Używa klipsa Avid. Regulamin wymaga montażu przelotowego.</td></tr>
+      <tr><td><b>Kukurydza lub robak na haczyku?</b></td><td>Zakaz sformułowany jest jako zakaz <em>nęcenia</em>, a robaki są dozwolone od czerwca do września.</td></tr>
+      <tr><td><b>Woreczki PVA — legalne? Czy zawartość wlicza się do 3 kg?</b></td><td>Nieujęte w regulaminie, ale używane na filmach razem z łódką.</td></tr>
+      <tr><td><b>Cena dla jednego wędkarza na zarezerwowanym stanowisku?</b></td><td>System wycenia każde stanowisko jako dwóch wędkarzy / sześć wędek.</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ===================== SOURCES ===================== -->
+<section id="sources">
+  <div class="lang-en"><h2>Sources</h2><h3>Official</h3></div>
+  <div class="lang-pl"><h2>Źródła</h2><h3>Oficjalne</h3></div>
+  <ul>
+    <li><a href="http://www.jezeronebesak.cz" target="_blank" rel="noopener">jezeronebesak.cz</a> — <span class="lang-en">rulebook, price list, lake map, stocking log, competition calendar</span><span class="lang-pl">regulamin, cennik, mapa jeziora, rejestr zarybień, kalendarz zawodów</span></li>
+    <li><a href="attachments/Nebesak_rybarsky_rad_PL.pdf" target="_blank">Regulamin PDF (PL)</a> · <a href="attachments/Nebesak_rybarsky_rad_CZ.pdf" target="_blank">Rybářský řád PDF (CZ)</a></li>
+    <li>Open-Meteo · OpenStreetMap</li>
+  </ul>
+  <div class="lang-en"><h3>Session films — twelve, ~62,000 words analysed</h3>
+    <p class="lede">Credit to the anglers who filmed their sessions honestly, including the bad ones.</p></div>
+  <div class="lang-pl"><h3>Filmy z zasiadek — dwanaście, ~62 000 słów analizy</h3>
+    <p class="lede">Podziękowania dla wędkarzy, którzy nagrywali swoje zasiadki uczciwie, łącznie z tymi nieudanymi.</p></div>
+  <div class="src"><span class="d">2026-06-17</span><span class="who">Karpiowy STAN umysłu</span><a href="https://www.youtube.com/watch?v=0wS6CKfNTls" target="_blank" rel="noopener">Jak złowiłem kilkadziesiąt karpi na NEBESAK cz 2</a></div>
+  <div class="src"><span class="d">2026-06-10</span><span class="who">Karpiowy STAN umysłu</span><a href="https://www.youtube.com/watch?v=kUQgiDccbZ8" target="_blank" rel="noopener">Jak złowiłem kilkadziesiąt karpi (w tym karp 28 kg) cz 1</a></div>
+  <div class="src"><span class="d">2026-05-10</span><span class="who">Karpiowy STAN umysłu</span><a href="https://www.youtube.com/watch?v=Tpm_nHBkvlw" target="_blank" rel="noopener">Nebesak — live — dwa hole karpi</a></div>
+  <div class="src"><span class="d">2025-12-27</span><span class="who">Karpiowy STAN umysłu</span><a href="https://www.youtube.com/watch?v=l_VLK0xPnyo" target="_blank" rel="noopener">POBIŁEM REKORD ŁOWISKA — KARP 33 kg</a></div>
+  <div class="src"><span class="d">2025-09-02</span><span class="who">Stawicki Rafał</span><a href="https://www.youtube.com/watch?v=p5i3Kne-HvU" target="_blank" rel="noopener">CZESKIE KARPIE — JEZIORO NEBESAK</a></div>
+  <div class="src"><span class="d">2025-08-10</span><span class="who">NLT</span><a href="https://www.youtube.com/watch?v=TuyRnUL4rSE" target="_blank" rel="noopener">Czeskie karpie 2×+24 — Nebesak</a></div>
+  <div class="src"><span class="d">2025-05-14</span><span class="who">Karpiowy STAN umysłu</span><a href="https://www.youtube.com/watch?v=p_cdO1-DUeA" target="_blank" rel="noopener">LIVE Nebesak</a></div>
+  <div class="src"><span class="d">2025-03-30</span><span class="who">Amigos Fishing</span><a href="https://www.youtube.com/watch?v=S86tayv1Y0M" target="_blank" rel="noopener">Karp +20 kg z jeziora Nebesak — wczesna wiosna, zig rig</a></div>
+  <div class="src"><span class="d">2024-12-26</span><span class="who">Karpiowy STAN umysłu</span><a href="https://www.youtube.com/watch?v=oTLequopj2w" target="_blank" rel="noopener">Historia mojego PB — karp +30 kg</a></div>
+  <div class="src"><span class="d">2024-04-21</span><span class="who">CARP OBSESSION</span><a href="https://www.youtube.com/watch?v=INS-0I8PICs" target="_blank" rel="noopener">Duże karpie — Czeski Nebesak</a></div>
+  <div class="src"><span class="d">2022-12-30</span><span class="who">Drag Carp Team</span><a href="https://www.youtube.com/watch?v=Le6L0dbfpOU" target="_blank" rel="noopener">Karpiowanie w październiku — „Życiówka Tomasza"</a></div>
+  <div class="src"><span class="d">2021-08-28</span><span class="who">Wędkarstwo z Edkiem</span><a href="https://www.youtube.com/watch?v=K2VXvt6PrEE" target="_blank" rel="noopener">Łowisko Nebesak — Wratislavia Baits</a></div>
+</section>
+
+</main>
+</div>
+<a class="top" href="#" title="Top">↑</a>
+
+<script>
+  /* ---------- language ---------- */
+  function setLang(l){
+    var pl = (l === 'pl');
+    document.body.classList.toggle('pl', pl);
+    document.documentElement.lang = pl ? 'pl' : 'en';
+    document.getElementById('btn-en').classList.toggle('on', !pl);
+    document.getElementById('btn-pl').classList.toggle('on', pl);
+    try{ localStorage.setItem('nebesak-lang', l); }catch(e){}
+    var u = new URL(window.location);
+    u.searchParams.set('lang', l);
+    history.replaceState(null, '', u);
+    document.title = pl ? 'Jezero Nebesák — Wiki zasiadki' : 'Jezero Nebesák — Session Wiki';
+  }
+  (function initLang(){
+    var p = new URLSearchParams(location.search).get('lang');
+    var s = null;
+    try{ s = localStorage.getItem('nebesak-lang'); }catch(e){}
+    var nav = (navigator.language || '').toLowerCase().indexOf('pl') === 0 ? 'pl' : 'en';
+    setLang(p || s || nav);
+  })();
+
+  /* ---------- active section ---------- */
+  var links = [].slice.call(document.querySelectorAll('#nav a'));
+  var secs  = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+  function mark(){
+    var y = window.scrollY + 130, cur = 0;
+    for(var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop <= y) cur = i; }
+    links.forEach(function(a,i){ a.classList.toggle('on', i===cur); });
+  }
+  window.addEventListener('scroll', mark); mark();
+
+  /* ---------- sidebar filter ---------- */
+  document.getElementById('q').addEventListener('input', function(e){
+    var v = e.target.value.toLowerCase().trim();
+    links.forEach(function(a){
+      a.classList.toggle('hide', !!v && a.textContent.toLowerCase().indexOf(v) === -1);
+    });
+  });
+</script>
+</body>
+</html>
